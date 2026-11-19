@@ -1,6 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\JurusanController;
+use App\Http\Controllers\MatakuliahController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -56,13 +59,33 @@ Route::fallback(function () {
     return response('Halaman tidak ditemukan (kustom).', 404);
 });
 
-use App\Http\Controllers\ProdukController;
+// Controller Produk
+Route::get('/produk', [ProdukController::class, 'index'])
+    ->name('produk.index');
 
-// Route untuk halaman daftar produk
-Route::get('/produk', [ProdukController::class, 'index'])->name('produk.index');
+Route::get('/produk/{id}', [ProdukController::class, 'show'])
+    ->name('produk.show');
 
-// Route untuk halaman detail produk dengan parameter {id}
-Route::get('/produk/{id}', [ProdukController::class, 'show'])->name('produk.show');
+// Controller Jurusan (Praktikum Eloquent dan Create & Read)
+Route::get('/jurusan', [JurusanController::class, 'index'])
+    ->name('jurusan.index');
 
-// Alternatif: Route resource otomatis membuat 7 route CRUD sekaligus
-// Route::resource('produk', ProdukController::class);
+// Route menampilkan form tambah jurusan
+Route::get('/jurusan/create', [JurusanController::class, 'create'])
+    ->name('jurusan.create');
+
+// Route menyimpan data jurusan
+Route::post('/jurusan', [JurusanController::class, 'store'])
+    ->name('jurusan.store');
+
+// Route menampilkan detail jurusan
+Route::get('/jurusan/{id}', [JurusanController::class, 'show'])
+    ->name('jurusan.show');
+
+Route::get('/matakuliah', [MatakuliahController::class, 'index'])->name('matakuliah.index');
+
+Route::get('/matakuliah/create', [MatakuliahController::class, 'create'])->name('matakuliah.create');
+
+Route::post('/matakuliah', [MatakuliahController::class, 'store'])->name('matakuliah.store');
+
+Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])->name('matakuliah.show');
