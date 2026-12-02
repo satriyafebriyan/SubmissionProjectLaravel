@@ -5,33 +5,91 @@
     <title>Tambah Jurusan</title>
 </head>
 <body>
+
     <h1>Tambah Data Jurusan</h1>
 
     <form action="{{ route('jurusan.store') }}" method="POST">
         @csrf
 
-        <div>
-            <label>Kode Jurusan</label>
-            <input type="text" name="kode"
-                   value="{{ old('kode') }}">
+        <table cellpadding="8">
+            <tr>
+                <td>Kode Jurusan</td>
+                <td>
+                    <input type="text" name="kode"
+                           value="{{ old('kode') }}">
 
-            @error('kode')
-                <p style="color:red">{{ $message }}</p>
-            @enderror
-        </div>
+                    @error('kode')
+                        <p style="color:red">{{ $message }}</p>
+                    @enderror
+                </td>
+            </tr>
 
-        <div>
-            <label>Nama Jurusan</label>
-            <input type="text" name="nama"
-                   value="{{ old('nama') }}">
+            <tr>
+                <td>Nama Jurusan</td>
+                <td>
+                    <input type="text" name="nama"
+                           value="{{ old('nama') }}">
 
-            @error('nama')
-                <p style="color:red">{{ $message }}</p>
-            @enderror
-        </div>
+                    @error('nama')
+                        <p style="color:red">{{ $message }}</p>
+                    @enderror
+                </td>
+            </tr>
 
-        <button type="submit">Simpan</button>
-        <a href="{{ route('jurusan.index') }}">Kembali</a>
+            <tr>
+                <td>Jenjang Pendidikan</td>
+                <td>
+                    <select name="jenjang">
+                        <option value="">-- Pilih Jenjang --</option>
+                        <option value="S1">S1</option>
+                        <option value="S2">S2</option>
+                        <option value="S3">S3</option>
+                    </select>
+
+                    @error('jenjang')
+                        <p style="color:red">{{ $message }}</p>
+                    @enderror
+                </td>
+            </tr>
+
+            <tr>
+                <td>Akreditasi Jurusan</td>
+                <td>
+                    <select name="akreditasi">
+                        <option value="">-- Pilih Akreditasi --</option>
+                        <option value="Unggul">Unggul</option>
+                        <option value="Terakreditasi">Terakreditasi</option>
+                    </select>
+
+                    @error('akreditasi')
+                        <p style="color:red">{{ $message }}</p>
+                    @enderror
+                </td>
+            </tr>
+
+            <tr>
+                <td>Keterangan</td>
+                <td>
+                    <textarea name="keterangan"
+                              rows="4"
+                              cols="30">{{ old('keterangan') }}</textarea>
+
+                    @error('keterangan')
+                        <p style="color:red">{{ $message }}</p>
+                    @enderror
+                </td>
+            </tr>
+
+            <tr>
+                <td></td>
+                <td>
+                    <button type="submit">Simpan</button>
+                    <a href="{{ route('jurusan.index') }}">Kembali</a>
+                </td>
+            </tr>
+        </table>
+
     </form>
+
 </body>
 </html>

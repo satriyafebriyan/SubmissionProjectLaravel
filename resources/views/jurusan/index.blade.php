@@ -1,54 +1,61 @@
-
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
-    <meta charset="UTF-8">
     <title>Daftar Jurusan</title>
 </head>
 <body>
-
     <h1>Daftar Jurusan</h1>
 
-    {{-- Pesan berhasil --}}
     @if (session('success'))
-        <p style="color:green">
+        <p style="color: green;">
             {{ session('success') }}
         </p>
     @endif
 
-    {{-- Tombol tambah jurusan --}}
     <a href="{{ route('jurusan.create') }}">Tambah Jurusan</a>
 
     <br><br>
 
-    <table border="1" cellpadding="6">
-        <tr>
-            <th>No</th>
-            <th>Kode</th>
-            <th>Nama Jurusan</th>
-            <th>Dibuat</th>
-            <th>Detail</th>
-        </tr>
-
-        @forelse ($jurusans as $j)
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
             <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $j->kode }}</td>
-                <td>{{ $j->nama }}</td>
-                <td>{{ $j->created_at->format('d-m-Y H:i') }}</td>
-                <td>
-                    <a href="{{ route('jurusan.show', $j->id) }}">
-                        Detail
-                    </a>
-                </td>
+                <th>No</th>
+                <th>Kode Jurusan</th>
+                <th>Nama Jurusan</th>
+                <th>Jenjang Pendidikan</th>
+                <th>Akreditasi</th>
+                <th>Keterangan</th>
+                <th>Detail</th>
+                <th>Aksi</th>
             </tr>
-        @empty
-            <tr>
-                <td colspan="5">Belum ada data.</td>
-            </tr>
-        @endforelse
+        </thead>
 
+        <tbody>
+            @forelse ($jurusans as $j)
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $j->kode }}</td>
+                    <td>{{ $j->nama }}</td>
+                    <td>{{ $j->jenjang }}</td>
+                    <td>{{ $j->akreditasi }}</td>
+                    <td>{{ $j->keterangan }}</td>
+                    <td>
+                        <a href="{{ route('jurusan.show', $j->id) }}">
+                            Detail
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{{ route('jurusan.edit', $j->id) }}">
+                            Ubah
+                        </a>
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="8">Belum ada data jurusan.</td>
+                </tr>
+            @endforelse
+        </tbody>
     </table>
-
 </body>
 </html>
